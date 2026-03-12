@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Guidance Platform</title>
+
+<style>
+/* ---------------- BODY ANIMATED BACKGROUND ---------------- */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: linear-gradient(-45deg, #001f3f, #003366, #004080, #001a33);
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ---------------- HEADER ---------------- */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  padding: 15px 20px;
+  background: rgba(0,0,0,0.85);
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+header h1 {
+  color: #00ffff;
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.8);
+}
+
+header p {
+  margin: 5px 0;
+  font-size: 16px;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+}
+
+/* ---------------- MENU ICON ---------------- */
+.menu {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  font-size: 30px;
+  cursor: pointer;
+  z-index: 1100;
+  color: #00ffff;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+}
+
+/* ---------------- NAVIGATION ---------------- */
+nav {
+  position: fixed;
+  top: 0;
+  left: -250px; /* hidden initially */
+  width: 250px;
+  height: 100%;
+  background: rgba(0,0,0,0.95);
+  overflow-y: auto;
+  transition: left 0.3s ease;
+  z-index: 1050;
+  padding-top: 70px;
+}
+
+nav a {
+  display: block;
+  color: white;
+  padding: 14px 20px;
+  text-decoration: none;
+  border-bottom: 1px solid gray;
+  font-size: 18px;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+}
+
+nav a:hover {
+  background: #004080;
+}
+
+/* ---------------- BOXES ---------------- */
+.box {
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(10px);
+  margin: 120px auto 40px auto; /* top margin for fixed header */
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+  max-width: 900px;
+  color: #ffffff;
+}
+
+.box h2 {
+  color: #00ffff;
+  text-shadow: 1px 1px 5px rgba(0,0,0,0.8);
+  margin-top: 0;
+}
+
+.box p, .box li {
+  text-shadow: 1px 1px 5px rgba(0,0,0,0.8);
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+/* ---------------- SECTIONS WITH BACKGROUNDS ---------------- */
+section {
+  position: relative;
+  padding: 60px 0;
+}
+
+.business-bg, .engineering-bg {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  color: white;
+  border-radius: 12px;
+}
+
+.business-bg {
+  background-image: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+  url("https://images.unsplash.com/photo-1554224155-6726b3ff858f");
+}
+
+.engineering-bg {
+  background-image: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+  url("https://images.unsplash.com/photo-1518779578993-ec3579fee39f");
+}
+
+.business-bg::before, .engineering-bg::before {
+  content: "";
+  position: absolute;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: rgba(0,0,0,0.35);
+  z-index: 1;
+  border-radius: 12px;
+}
+
+.business-bg .box, .engineering-bg .box {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------------- FORM ---------------- */
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+input, textarea, select {
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 5px;
+  border: none;
+  font-size: 15px;
+}
+
+button {
+  background: #00aaff;
+  color: white;
+  padding: 12px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+button:hover {
+  background: #0077aa;
+}
+
+/* ---------------- FOOTER ---------------- */
+footer {
+  text-align: center;
+  padding: 15px;
+  background: rgba(0,0,0,0.85);
+  margin-top: 20px;
+}
+
+footer marquee {
+  color: yellow;
+  font-weight: bold;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media(max-width:768px){
+  .box {
+    margin: 140px 15px 40px 15px;
+    padding: 20px;
+  }
+
+  nav {
+    width: 200px;
+  }
+}
+</style>
+
+<script>
+function toggleMenu(){
+  var nav = document.querySelector("nav");
+  if(nav.style.left == "0px"){
+    nav.style.left = "-250px";
+  } else {
+    nav.style.left = "0px";
+  }
+}
+
+function searchWeb(){
+  var q = document.getElementById("search").value;
+  if(q.trim() != ""){
+    window.open("https://www.google.com/search?q="+encodeURIComponent(q));
+  }
+}
+
+// Simulated submission confirmation
+function submitForm(event){
+  event.preventDefault();
+  alert("Thank you! Your question has been submitted.");
+  document.getElementById("careerForm").reset();
+}
+</script>
+</head>
+
+<body>
+
+<div class="menu" onclick="toggleMenu()">☰</div>
+
+<header>
+  <h1>Career Guidance Platform</h1>
+  <p>Helping Students Discover Their Future</p>
+</header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#business">Business Careers</a>
+  <a href="#engineering">Engineering Careers</a>
+  <a href="#skills">Future Skills</a>
+  <a href="#form">Ask for Guidance</a>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+  <div class="box">
+    <h2>Welcome</h2>
+    <p>
+      Career guidance helps students understand their abilities, talents, and career opportunities. Many learners complete school without knowing which career to follow.
+    </p>
+    <p>
+      This platform supports both <b>O-Level and A-Level students</b> to discover careers in science, business, technology, and engineering.
+    </p>
+
+    <h2>Search Learning Resources</h2>
+    <input type="text" id="search" placeholder="Search Google or YouTube">
+    <button onclick="searchWeb()">Search</button>
+  </div>
+</section>
+
+<!-- BUSINESS -->
+<section id="business" class="business-bg">
+  <div class="box">
+    <h2>Business and Money Careers</h2>
+    <p>Careers related to business involve managing money, companies, investments, and entrepreneurship.</p>
+    <ul>
+      <li>Accountant</li>
+      <li>Entrepreneur</li>
+      <li>Banker</li>
+      <li>Economist</li>
+      <li>Marketing Manager</li>
+    </ul>
+    <p>Important subjects: Economics, Mathematics, Entrepreneurship</p>
+  </div>
+</section>
+
+<!-- ENGINEERING -->
+<section id="engineering" class="engineering-bg">
+  <div class="box">
+    <h2>Engineering Careers</h2>
+    <p>Engineering careers involve designing machines, software, networks, and industrial systems.</p>
+    <ul>
+      <li>Mechanical Engineer</li>
+      <li>Civil Engineer</li>
+      <li>Electrical Engineer</li>
+      <li>Computer/Network Engineer</li>
+    </ul>
+    <p>Important subjects: Mathematics, Physics, Computer Science, Chemistry</p>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="box">
+    <h2>Skills Needed for Future Careers</h2>
+    <ul>
+      <li>Digital skills</li>
+      <li>Programming</li>
+      <li>Problem solving</li>
+      <li>Communication</li>
+      <li>Leadership</li>
+      <li>Creativity</li>
+    </ul>
+  </div>
+</section>
+
+<!-- FORM -->
+<section id="form">
+  <div class="box">
+    <h2>Career Guidance Application Form</h2>
+    <p>Students can request advice about careers, subject combinations, and university programs.</p>
+    <form id="careerForm" onsubmit="submitForm(event)">
+      <input type="text" name="name" placeholder="Full Name" required>
+      <input type="email" name="email" placeholder="Email Address" required>
+      <input type="text" name="phone" placeholder="Phone Number">
+      <input type="text" name="school" placeholder="School Name">
+      <select name="level">
+        <option>O-Level</option>
+        <option>A-Level</option>
+      </select>
+      <input type="text" name="location" placeholder="Physical Location / District">
+      <textarea name="subjects" placeholder="Subjects you study"></textarea>
+      <textarea name="about" placeholder="Tell us about yourself"></textarea>
+      <textarea name="question" placeholder="Your question"></textarea>
+      <input type="file" name="file">
+      <button type="submit">Submit Question</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <marquee>Designed by SSEMATA ERIA STEMPRENUER UG</marquee>
+  <p>Career Guidance Platform © 2026</p>
+</footer>
+
+</body>
+</html>
